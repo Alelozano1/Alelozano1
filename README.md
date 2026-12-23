@@ -16,15 +16,17 @@
 
 > The first two were built for an employer, so their code and data are confidential.
 
-### 🔄 Monday.com → Databricks ingestion pipeline
-A Python pipeline that extracts 9 Monday.com boards through the GraphQL API and loads them into Delta tables in Databricks Unity Catalog. It runs as a scheduled job twice a day. Power BI used to connect straight to the API; now every report reads from a single governed source.
+### 🔄 Monday.com → Power BI → Databricks: connecting operational data to reporting
+**Stage 1: direct API connections.** I connected Power BI dashboards straight to the Monday.com GraphQL API, using Power Query (M) with cursor-based pagination and dynamic column pivoting. They are published to Power BI Service with scheduled refresh up to 3 times a day. One of them is a contract-signature tracker that follows each contract through the approval and signature steps.
+
+**Stage 2: a central pipeline.** As the number of reports grew, I moved ingestion to a Python pipeline. It extracts 9 Monday.com boards and loads them into Delta tables in Databricks Unity Catalog as a scheduled job twice a day. Every report now reads from a single governed source instead of calling the API on its own.
 
 - Parallel extraction with cursor pagination, exponential backoff and rate-limit handling
 - Automatic schema handling: column-name normalisation, de-duplication and load timestamps
 - Excel sources ingested into the same schema
 - Credentials stored in Databricks Secrets
 
-**Stack:** Python, PySpark, Databricks, Monday.com GraphQL API
+**Stack:** Python, PySpark, Databricks, Power Query (M), Power BI Service, Monday.com GraphQL API
 
 ### 🎯 Teacher Selection decision tool
 A Power BI tool that supports choosing content authors for new course units. For any subject, it shows eligible teachers from a pool of ~8,500, including those who taught similar subjects. Each teacher comes with quality scores, on-time delivery history, contract status and a do-not-hire flag. A quality × punctuality quadrant highlights the strongest candidates.

@@ -1,20 +1,41 @@
-### Olá! Eu sou o Alexandre 👋
+# Hi, I'm Alexandre Lozano 👋
 
-[![Linkedin](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/alexandre-lozano-marzinkowski-bb9561161/)
-[![Facebook](https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white)](https://www.facebook.com/alexandre.lozanomarzinkowski/)
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/alexandre_lozano/?theme=dark)
+**Data Analyst** focused on building the tools that make teams independent from manual data work: Power BI dashboards, Python data pipelines and process automation.
 
-## Tecnologias que eu uso no meu dia
+📍 Relocating to Ireland · Open to Data Analyst, BI and Analytics Engineering roles
 
-<div style="display: inline_block"><br/>
-<img align="center" alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
-<img align="center" alt="Python" src="https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white"/>
-<img align="center" alt="Python" src="https://img.shields.io/badge/Microsoft_Excel-217346?style=for-the-badge&logo=microsoft-excel&logoColor=white"/>
-<img align="center" alt="Python" src="https://img.shields.io/badge/Visual_Studio_Code-0078D4?style=for-the-badge&logo=visual%20studio%20code&logoColor=white"/>
-</div>
+---
 
-## Sistema operacional
+## 🛠️ Tech stack
 
-<div style="display: inline_block"><br/>
-<img align="center" alt="Python" src="https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white"/>
-</div>
+`Python` · `SQL` · `Power BI (DAX, Power Query)` · `Databricks (Delta, Unity Catalog)` · `Power Automate` · `REST & GraphQL APIs` · `Excel`
+
+---
+
+## 📂 Featured projects
+
+> These were built for employers, so code and data are confidential. Descriptions only.
+
+### 🔄 Monday.com → Databricks ingestion pipeline
+A Python pipeline that extracts 9 Monday.com boards through the GraphQL API and loads them into Delta tables in Databricks Unity Catalog. It runs as a scheduled job twice a day. Power BI used to connect straight to the API; now every report reads from a single governed source.
+
+- Parallel extraction with cursor pagination, exponential backoff and rate-limit handling
+- Automatic schema handling: column-name normalisation, de-duplication and load timestamps
+- Excel sources ingested into the same schema
+- Credentials stored in Databricks Secrets
+
+**Stack:** Python, PySpark, Databricks, Monday.com GraphQL API
+
+### 🎯 Teacher Selection decision tool
+A Power BI tool that supports choosing content authors for new course units. For any subject, it shows eligible teachers from a pool of ~8,500, including those who taught similar subjects. Each teacher comes with quality scores, on-time delivery history, contract status and a do-not-hire flag. A quality × punctuality quadrant highlights the strongest candidates.
+
+- **Power Automate write-back:** the user selects teachers in the report, and one click creates their records on a Monday.com board. This removes manual entry of 7 fields per teacher.
+- Data model fed by Databricks SQL, with latest-snapshot logic
+- DAX for delay rates, similarity filtering and conditional formatting
+
+**Stack:** Power BI, DAX, Power Query, Databricks SQL, Power Automate
+
+---
+
+## 📫 Contact
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/alexandre-lozano-marzinkowski-bb9561161/)
